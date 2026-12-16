@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Track Your Shipment | Padmaja Home Foods</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --deep-brown: #3E2723;
+            --spice-red: #B71C1C;
+            --warm-cream: #FFF8E7;
+            --bg-light: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --success-green: #10B981;
+            --warning-amber: #F59E0B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, var(--warm-cream) 0%, #FFFFFF 45%, var(--bg-light) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trk-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .trk-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--deep-brown);
+        }
+
+        .trk-brand img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .trk-brand-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 1.2;
+            color: var(--deep-brown);
+        }
+
+        .trk-brand-text span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .trk-main {
+            flex: 1;
+            width: 100%;
+            max-width: 640px;
+            margin: 32px auto;
+            padding: 0 16px 48px;
+        }
+
+        .trk-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 4px 20px rgba(62, 39, 35, 0.06);
+            margin-bottom: 20px;
+        }
+
+        .trk-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--deep-brown);
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .trk-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .trk-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .trk-input {
+            flex: 1;
+            padding: 13px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .trk-input:focus {
+            border-color: var(--deep-brown);
+            box-shadow: 0 0 0 3px rgba(62, 39, 35, 0.1);
+        }
+
+        .trk-btn {
+            background: var(--deep-brown);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 22px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .trk-btn:hover:not(:disabled) {
+            background: #2C1B18;
+        }
+
+        .trk-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .trk-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .trk-status-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .trk-awb-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .trk-awb-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            word-break: break-all;
+        }
+
+        .trk-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .trk-timeline {
+            position: relative;
+            padding-left: 22px;
+            border-left: 2px solid #E2E8F0;
+            margin-left: 8px;
+        }
+
+        .trk-event {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .trk-event:last-child {
+            margin-bottom: 0;
+        }
+
+        .trk-dot {
+            position: absolute;
+            left: -29px;
+            top: 3px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #94A3B8;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 0 0 2px #94A3B8;
+        }
+
+        .trk-event.latest .trk-dot {
+            background: var(--success-green);
+            box-shadow: 0 0 0 2px var(--success-green);
+        }
+
+        .trk-event-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #475569;
+            line-height: 1.4;
+        }
+
+        .trk-event.latest .trk-event-title {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .trk-event-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .trk-event-meta i {
+            width: 14px;
+            text-align: center;
+            margin-right: 6px;
+        }
+
+        .trk-alert {
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+        }
+
+        .trk-alert.warning {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+        }
+
+        .trk-alert.info {
+            background: #F8FAFC;
+            border: 1px solid var(--border-color);
+            color: #475569;
+            justify-content: center;
+        }
+
+        .trk-loading {
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .trk-loading i {
+            font-size: 1.6rem;
+            color: var(--deep-brown);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .trk-help {
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .trk-help a {
+            color: #1DA851;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .trk-help a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
+            .trk-main {
+                margin: 20px auto;
+            }
+            .trk-card {
+                padding: 22px 16px;
+            }
+            .trk-form {
+                flex-direction: column;
+            }
+            .trk-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="trk-header">
+        <a href="home.html" class="trk-brand">
+            <img src="logo.png" alt="Padmaja Home Foods">
+            <div class="trk-brand-text">
+                <h1>Padmaja Home Foods</h1>
+                <span>DTDC Shipment Tracking</span>
+            </div>
+        </a>
+    </header>
+
+    <main class="trk-main">
+        <section class="trk-card">
+            <h2 class="trk-title">Track Your Parcel</h2>
+            <p class="trk-subtitle">Enter your DTDC tracking number to view live shipment updates.</p>
+            <form class="trk-form" id="trackingForm">
+                <input
+                    type="text"
+                    id="trackingInput"
+                    class="trk-input"
+                    placeholder="e.g. D12345678"
+                    aria-label="DTDC Tracking Number"
+                    autocomplete="off"
+                    maxlength="30"
+                    required
+                >
+                <button type="submit" class="trk-btn" id="trackBtn">
+                    <i class="fas fa-search"></i> Track
+                </button>
+            </form>
+        </section>
+
+        <section id="trackingResult" aria-live="polite"></section>
+
+        <p class="trk-help">
+            Need help with your delivery?
+            <a href="https://wa.me/919381311511?text=Hi%20Padmaja%20Home%20Foods%2C%20I%20need%20help%20with%20my%20shipment%20tracking." target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+        </p>
+    </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById('trackingForm');
+            const input = document.getElementById('trackingInput');
+            const btn = document.getElementById('trackBtn');
+            const resultEl = document.getElementById('trackingResult');
+            let isFetching = false;
+
+            function escapeHTML(str) {
+                if (str === null || str === undefined) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function sanitizeTrackingNumber(raw) {
+                return (raw || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+            }
+
+            function isValidTrackingNumber(num) {
+                return /^[A-Z0-9-]{6,30}$/.test(num);
+            }
+
+            function getInitialTrackingFromUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const fromQuery = params.get('id') || params.get('tracking') || params.get('awb') || params.get('t');
+                if (fromQuery) return sanitizeTrackingNumber(fromQuery);
+
+                if (window.location.hash && window.location.hash.length > 1) {
+                    return sanitizeTrackingNumber(window.location.hash.slice(1));
+                }
+                return '';
+            }
+
+            function renderError(message) {
+                resultEl.innerHTML = `
+                    <div class="trk-card">
+                        <div class="trk-alert warning">
+                            <i class="fas fa-exclamation-triangle" style="margin-top: 3px;"></i>
+                            <div>${escapeHTML(message)}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            async function fetchTracking(trackingNumber) {
+                if (isFetching) return;
+                const cleanNum = sanitizeTrackingNumber(trackingNumber);
+
+                if (!isValidTrackingNumber(cleanNum)) {
+                    renderError('Please enter a valid DTDC tracking number (6 to 30 letters/numbers).');
+                    return;
+                }
+
+                input.value = cleanNum;
+                isFetching = true;
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+
+                resultEl.innerHTML = `
+                    <div class="trk-card">
+                        <div class="trk-loading">
+                            <i class="fas fa-circle-notch fa-spin"></i>
+                            Fetching live updates from DTDC...
+                        </div>
+                    </div>
+                `;
+
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('id', cleanNum);
+                    window.history.replaceState({}, '', url.toString());
+                } catch (e) {}
+
+                try {
+                    const response = await fetch('/api/track-shipment', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            courier_name: 'DTDC',
+                            tracking_number: cleanNum
+                        })
+                    });
+
+                    const data = await response.json().catch(() => ({ success: false }));
+
+                    if (!response.ok || !data.success) {
+                        const errMsg = (data && data.message)
+                            ? data.message
+                            : 'Unable to fetch tracking updates right now. Please verify the tracking number or try again shortly.';
+                        renderError(errMsg);
+                        return;
+                    }
+
+                    const events = Array.isArray(data.timeline) ? data.timeline : [];
+                    const latestStatus = data.current_status || (events[0] && (events[0].customer_update || events[0].status)) || 'In Transit';
+
+                    if (events.length === 0) {
+                        resultEl.innerHTML = `
+                            <div class="trk-card">
+                                <div class="trk-status-header">
+                                    <div>
+                                        <div class="trk-awb-label">DTDC Tracking Number</div>
+                                        <div class="trk-awb-value">${escapeHTML(cleanNum)}</div>
+                                    </div>
+                                    <span class="trk-badge"><i class="fas fa-truck"></i> ${escapeHTML(latestStatus)}</span>
+                                </div>
+                                <div class="trk-alert info">
+                                    No tracking events reported yet. Please check back shortly.
+                                </div>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    const timelineHtml = events.map((evt, idx) => {
+                        const isLatest = idx === 0;
+                        const title = evt.customer_update || evt.status || 'Shipment Update';
+                        return `
+                            <div class="trk-event ${isLatest ? 'latest' : ''}">
+                                <div class="trk-dot"></div>
+                                <div class="trk-event-title">${escapeHTML(title)}</div>
+                                <div class="trk-event-meta">
+                                    ${evt.location ? `<span><i class="fas fa-map-marker-alt"></i>${escapeHTML(evt.location)}</span>` : ''}
+                                    ${evt.time ? `<span><i class="far fa-clock"></i>${escapeHTML(evt.time)}</span>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    resultEl.innerHTML = `
+                        <div class="trk-card">
+                            <div class="trk-status-header">
+                                <div>
+                                    <div class="trk-awb-label">DTDC Tracking Number</div>
+                                    <div class="trk-awb-value">${escapeHTML(cleanNum)}</div>
+                                </div>
+                                <span class="trk-badge"><i class="fas fa-shipping-fast"></i> ${escapeHTML(latestStatus)}</span>
+                            </div>
+                            <div class="trk-timeline">
+                                ${timelineHtml}
+                            </div>
+                        </div>
+                    `;
+                } catch (err) {
+                    console.error('Tracking fetch error:', err);
+                    renderError('Network error while connecting to tracking service. Please try again.');
+                } finally {
+                    isFetching = false;
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-search"></i> Track';
+                }
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                fetchTracking(input.value);
+            });
+
+            const initialTracking = getInitialTrackingFromUrl();
+            if (initialTracking) {
+                input.value = initialTracking;
+                fetchTracking(initialTracking);
+            }
+        })();
+    </script>
+</body>
+</html>
