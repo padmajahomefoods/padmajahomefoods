@@ -257,9 +257,15 @@ class DTDCTrackingProvider {
                     formattedTime = `${evt.strActionDate} ${evt.strActionTime || ''}`.trim();
                 }
 
+                const originLoc = (evt.strOrigin || evt.strOriginCode || '').trim();
+                const destLoc = (evt.strDestination || evt.strDestinationCode || '').trim();
+                const combinedLocation = (destLoc && originLoc && destLoc !== originLoc)
+                    ? `${destLoc}, ${originLoc}`
+                    : (destLoc || originLoc);
+
                 return {
                     customer_update: evt.strAction || evt.strCode || 'Milestone Update',
-                    location: evt.strOrigin || evt.strOriginCode || '',
+                    location: combinedLocation,
                     time: formattedTime,
                     remarks: evt.strRemarks || evt.sTrRemarks || '',
                     raw_time: unixTimestamp,
